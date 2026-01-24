@@ -1,4 +1,4 @@
-const ProductCardProps = ({ products }) => {
+const ProductCard = ({ products }) => {
   const cardStyle = {
     border: "2px solid #a5a2a2",
     borderRadius: "5px",
@@ -53,4 +53,4 @@ const ProductCardProps = ({ products }) => {
   );
 };
 
-export default ProductCardProps;
+export default ProductCard;
