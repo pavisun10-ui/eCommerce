@@ -1,18 +1,20 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import Products from './Components/Products'
-import ProductFilter from './Components/ProductFilter'
+import "./App.css";
+import { Route, Routes } from "react-router";
+import  Layout  from "./Components/Layout.jsx";
+import Products from "./Components/Products/Products";
+import ProductDetail from "./Components/Products/ProductDetail.jsx";
 
 function App() {
- 
   return (
     <>
-    {/* <Products/> */}
-    <ProductFilter />
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Products />}></Route>
+          <Route path="/ProductDetail/:id" element={<ProductDetail />}></Route>
+        </Routes>
+      </Layout>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
