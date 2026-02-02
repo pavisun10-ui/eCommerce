@@ -1,4 +1,4 @@
-const InputField = ({ value,name, placeholder, type, onChange ,style}) => {
+const InputField = ({ value, name, placeholder, type, onChange, style,className}) => {
   return (
     <>
       <input
@@ -8,7 +8,7 @@ const InputField = ({ value,name, placeholder, type, onChange ,style}) => {
         onChange={onChange}
         placeholder={placeholder}
         style={style}
-      
+        className={className}
       />
     </>
   );

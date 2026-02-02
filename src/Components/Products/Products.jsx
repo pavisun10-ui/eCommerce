@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { getProducts } from "../../Services/api";
 import ProductList from "./ProductList";
-import axios from "axios";
 import SelectField from "../CommonUIElements/SelectField";
 import InputField from "../CommonUIElements/InputField";
+import Loader from "../CommonUIElements/Loader";
+
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -11,15 +13,20 @@ const Products = () => {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sortBy, setSortBy] = useState("default");
-   
+  const [loading, setLoading] = useState(true);
+
   const sortOptions = ["low to high", "high to low", "rating", "popularity"];
 
-  useEffect(() => {
-    axios.get("https://fakestoreapi.com/products").then((response) => {
-      setProducts(response.data|| []);
-      const uniqueCategory = [...new Set(response.data.map((p) => p.category))];
-      setCategories(uniqueCategory);
-    });
+  useEffect(() => {   
+    const fetchProduct = async () => {  
+      const data = await getProducts( );
+        setProducts(data || []);
+        const uniqueCategory = [
+          ...new Set( data.map((p) => p.category))];
+        setCategories(uniqueCategory);
+        setLoading(false);     
+    };
+    fetchProduct();
   }, []);
 
   const filteredProducts = products
@@ -41,17 +48,18 @@ const Products = () => {
 
   return (
     <>
-    <h1 style={{margin:"10px 10px 20px 10px"}}>Product Filter & Sort</h1>
-    <div>        
-        <SelectField 
+      <h1 style={{ margin: "10px 10px 20px 10px" }}>Product Filter & Sort</h1>
+      <div>
+        <SelectField
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
           options={categories}
-          label="All Categories"/>               
+          label="All Categories"
+        />
 
         <InputField
           style={{ marginRight: "15px" }}
-          type="number"         
+          type="number"
           onChange={(e) => setMinPrice(e.target.value)}
           placeholder="Min Price"
           value={minPrice}
@@ -65,16 +73,20 @@ const Products = () => {
           placeholder="Max Price"
         />
 
-         <SelectField 
+        <SelectField
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           options={sortOptions}
-          label="Sort By"/>   
-
+          label="Sort By"
+        />
       </div>
 
-
-      <ProductList products={filteredProducts} />
+      {loading ? (
+        <div  className="loader-parent">
+       <Loader/>
+        </div>) : (  
+        <ProductList products={filteredProducts} />
+      )}
     </>
   );
 };
