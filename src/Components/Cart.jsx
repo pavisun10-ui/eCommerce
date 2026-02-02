@@ -11,18 +11,17 @@ const Cart = () => {
 
   return (
     <>
-      <div className="product-container-parent">
+      <div className="cart-container-parent">
         {cartState.length > 0 ? (
           cartState.map((cartItem, index) => (
-            <div className="product-container" key={index}>
-              <div className="product-container-imageDiv">
+            <div className="cart-container" key={index}>
+              <div className="cart-container-imageDiv">
                 <img src={cartItem.image} alt={cartItem.title} />
               </div>
-              <div className="product-container-contentDiv">
+              <div className="cart-container-contentDiv">
                 <h4>{cartItem.title}</h4>
                 <p>Qty: {cartItem.quantity}</p>
                 <p>Price: ₹{cartItem.price}</p>
-
                 {cartState.length > 0 && (
                   <div className="cart-summary">
                     <h3>Grand Total: ₹{totalAmount}</h3>
