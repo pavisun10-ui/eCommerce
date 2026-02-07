@@ -88,3 +88,8 @@
 .login_Input::placeholder {
   color: white;
 }
+
+
+.MuiFormLabel-root {
+    left:14px !important;
+}

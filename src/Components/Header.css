@@ -4,7 +4,11 @@
   gap: 10px;
   align-items: center;
   padding: 0 20px;
-  margin-top: 10px;
+  top:0px;
+  position: sticky;
+  background-color: #007bff;
+      z-index: 1;
+  /* margin-top: 10px; */
 }
 
 .startDiv {
@@ -36,3 +40,4 @@
   line-height: 1;
   text-align: center;
 }
+

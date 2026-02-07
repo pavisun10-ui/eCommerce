@@ -1,14 +1,27 @@
-const InputField = ({ value, name, placeholder, type, onChange, style,className}) => {
+import TextField from "@mui/material/TextField";
+
+const InputField = ({
+  value,
+  name,
+  placeholder,
+  type,
+  onChange,
+  style,
+  className,
+}) => {
   return (
     <>
-      <input
-        type={type}
+      <TextField
+        sx={{ p: 2 }}
         value={value}
         name={name}
-        onChange={onChange}
+        type={type}
+        label={placeholder}
         placeholder={placeholder}
-        style={style}
-        className={className}
+        onChange={onChange}
+        variant="standard"
+        style ={style}
+        className ={className}
       />
     </>
   );

@@ -9,9 +9,12 @@ const ProductDetail = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [productQuantity, setProductQuantity] = useState(1);
-  const { cartState, setCartState } = useContext(CartContext);
+  // const [productQuantity, setProductQuantity] = useState(1);
+  // const { cartState, setCartState } = useContext(CartContext);
+  const { cartState,dispatch } = useContext(CartContext);
   const navigate = useNavigate();
+
+  const cartItem = cartState.find(item => item.id === product?.id);
 
   const displayStar = (count) => {
     const numericRating = Math.round(Number(count)) || 0;
@@ -19,6 +22,7 @@ const ProductDetail = () => {
     const emptyStars = "☆".repeat(5 - numericRating);
     return filledStars + emptyStars;
   };
+
 
   useEffect(() => {
     const fetchProductDetail = async () => {
@@ -31,31 +35,25 @@ const ProductDetail = () => {
       setLoading(false);
     };
     fetchProductDetail();
-  }, [id]);
+  }, [id,navigate]);
 
-  const handleAddToCart = () => {
-    if (productQuantity === 0) return;
-    const existingItemIndex = cartState.findIndex(
-      (item) => item.id === product.id,
-    );
 
-    if (existingItemIndex !== -1) {
-      const updatedCart = [...cartState];
-      updatedCart[existingItemIndex].quantity += productQuantity;
-      setCartState(updatedCart);
-    } else {
-      setCartState([...cartState, { ...product, quantity: productQuantity }]);
-    }
-    setProductQuantity(1);
-  };
+ 
+ const handleIncrease = () => {
+ if (product) dispatch({ type: "ADD_ITEM", payload: product });
+};
+
+const handleDecrease = () => {
+ if (product) dispatch({ type: "REMOVE_ITEM", payload: product.id });
+};
 
   return (
     <>
       <div className="product-container-parent">
         {loading ? (
-          <div  className="loader-parent">
-       <Loader/>
-        </div>
+          <div className="loader-parent">
+            <Loader />
+          </div>
         ) : (
           <div className="product-container">
             <div className="product-container-imageDiv">
@@ -75,25 +73,13 @@ const ProductDetail = () => {
                 ₹{product?.price}
               </p>
               <div className="product-container-quantity">
-                <ButtonField
-                  onClick={() =>
-                    setProductQuantity((prevQuantity) => {
-                      return 1 ? 1 : prevQuantity - 1;
-                    })
-                  }
-                >
-                  -
-                </ButtonField>
-                <span>{productQuantity}</span>
-                <ButtonField
-                  onClick={() =>
-                    setProductQuantity((prevQuantity) => prevQuantity + 1)
-                  }
-                >
-                  +
-                </ButtonField>
+                <ButtonField onClick={handleDecrease}>-</ButtonField>
+               <span style={{ margin: "0 15px", fontWeight: "bold" }}>
+                {cartItem ? cartItem.quantity : 0}
+              </span>
+                <ButtonField onClick={handleIncrease}>+</ButtonField>
               </div>
-              <ButtonField onClick={handleAddToCart}>Add to Cart</ButtonField>
+              
             </div>
           </div>
         )}
