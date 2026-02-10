@@ -15,6 +15,8 @@ const Cart = () => {
         .reduce((acc, item) => acc + item.price * item.quantity, 0)
         .toFixed(2);
 
+        const totalQuantity = cartState.reduce((acc,item)=>acc+item.quantity,0)
+
       const generatedID =
         Math.floor(Math.random() * (500000 - 1000 + 1)) + 1000;
 
@@ -24,6 +26,7 @@ const Cart = () => {
           total: totalAmount,
           invoiceID: generatedID,
           purchasedAt: new Date().toLocaleString(),
+          quantity:totalQuantity,
         },
       });
       dispatch({ type: "CLEAR_CART" });
@@ -83,8 +86,7 @@ const Cart = () => {
         )}
         {cartState.length > 0 && (
           <div className="cart-summary">
-            {/* <h3>Grand Total: ₹{totalAmount}</h3> */}
-            <ButtonField onClick={handleCheckout}>Checkout</ButtonField>
+             <ButtonField onClick={handleCheckout}>Checkout</ButtonField>
           </div>
         )}
       </div>

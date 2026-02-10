@@ -24,7 +24,7 @@
 .loginDiv {
   position: relative;
   width: 400px;
-  height: 350px;
+  /* height: 350px; */
   display: flex;
   justify-content: center;
   flex-direction: column;

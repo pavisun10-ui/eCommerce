@@ -204,6 +204,11 @@ nav {
   padding: 20px;
   box-shadow: 0 2px 20px 4px rgba(0, 0, 0, 0.1);
 }
+
+.invoice-content{
+  grid-template-columns: 4fr 4fr;
+  text-align: left;
+}
 .cart-image {
   place-items: center;
 }

@@ -7,7 +7,7 @@ const AdminLayout = () => {
         <Header /> 
         <main>
           <nav>
-            <Link className="navLink" to="/Home">Home</Link>          
+            <Link className="navLink" to="/admin/products">Home</Link>          
           </nav>
           <Outlet />
         </main> 

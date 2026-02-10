@@ -1,30 +1,9 @@
-// import { useState } from "react"
-// import { CartContext } from "./CartContext"
-
-
-// const CartProvider = ({children}) => {
-
-// const [cartState,setCartState] = useState([]);
-
-//   return (
-//     <>
-//     <CartContext.Provider value={{cartState,setCartState}}>
-//         {children}
-//     </CartContext.Provider>
-//     </>
-    
-//   )
-// }
-
-// export default CartProvider
-
-
 import { useReducer } from "react";
 import { CartContext } from "./CartContext";
 
 const cartReducer = (state, action) => {
  switch (action.type) {
-    case "ADD_ITEM": {
+    case "ADD_ITEM": {  
       const existingProduct = state.find((item) => item.id === action.payload.id);
       if (existingProduct) {
         return state.map((item) =>

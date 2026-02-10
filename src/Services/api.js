@@ -10,6 +10,19 @@ export const getProducts = async ( ) => {
   }
 };
 
+export const getAdminProducts= async (page = 1) =>{
+try {
+  const limit = 10;
+    const skip = (page - 1) * limit;
+  const response = await axios.get(`https://dummyjson.com/products?limit=${limit}&skip=${skip}`);
+  return response.data.products ;
+  
+} catch (error) {
+  console.error(`Error fetching data:`, error);
+    throw error;
+}
+}
+
 export const getProductsDetail = async (id) => {
   try {
     const response = await axios.get(`https://fakestoreapi.com/products/${id}`);

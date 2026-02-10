@@ -1,16 +1,18 @@
 import "./App.css";
-import { Route, Routes } from "react-router";
-import Login from "./Components/Login.jsx";
-import UserLayout from "./Components/UserLayout.jsx"; 
+import { Route, Routes,Navigate } from "react-router";
+import Login from "./Components/Login/Login.jsx";
+import UserLayout from "./Components/Layout/UserLayout.jsx"; 
 import ProductDetail from "./Components/Products/ProductDetail.jsx";
 import Cart from "./Components/Cart.jsx";
 import NotFoundPage from "./Components/NotFoundPage.jsx";
 import ValidateUser from "./Components/ValidateUser.jsx";
 import Home from "./Components/Home.jsx";
 import Invoice from "./Components/Invoice.jsx";
-import AdminLayout from "./Components/AdminLayout.jsx"
+import AdminLayout from "./Components/Layout/AdminLayout.jsx"
 import { lazy, Suspense,useContext } from "react";
 import { AuthContext } from "./Components/Context/AuthContext";
+import AdminProducts from "./Components/AdminProducts.jsx";
+import Register from "./Components/Login/Register.jsx"
 
 export function delay(ms){
   return new Promise((resolve)=>setTimeout(resolve,ms))
@@ -24,7 +26,9 @@ function App() {
     if (!user) {
       return (
         <Routes>
-          <Route path="*" element={<Login />} />
+          <Route path="*" element={<Login />} />   
+          <Route path="/Register" element={<Register />} />  
+          <Route path="*" element={<Navigate to="/login" replace />} />     
         </Routes>
       );
     }
@@ -32,7 +36,12 @@ function App() {
     else if (user.role === 'admin') {
       return (
         <Routes>
-          <Route path="/*" element={<AdminLayout />} />
+           <Route path="/" element={<Navigate to="/admin/products" replace />} />
+          <Route path="/admin" element={<AdminLayout />} >
+          <Route path="products" element={<AdminProducts />} />
+          </Route>
+           {/* <Route path="AdminProducts" element={<AdminProducts />} /> */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       );
     }

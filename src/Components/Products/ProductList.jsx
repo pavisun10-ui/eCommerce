@@ -21,21 +21,21 @@ const ProductList = ({ products = [] }) => {
     return filledStars + emptyStars;
   };
 
-  const handleProductNavigation = (id) => {
-    navigate(`ProductDetail/${id}`);
-  };
+  // const handleProductNavigation = (id) => {
+  //   navigate(`ProductDetail/${id}`);
+  // };
 
   // const { cartState, setCartState } = useContext(CartContext);
   // const { dispatch } = useContext(CartContext);
   const { cartState, dispatch } = useContext(CartContext);
 
-  const handleIncrease = () => {
-    if (product) dispatch({ type: "ADD_ITEM", payload: product });
-  };
+  // const handleIncrease = () => {
+  //   if (product) dispatch({ type: "ADD_ITEM", payload: product });
+  // };
 
-  const handleDecrease = () => {
-    if (product) dispatch({ type: "REMOVE_ITEM", payload: product.id });
-  };
+  // const handleDecrease = () => {
+  //   if (product) dispatch({ type: "REMOVE_ITEM", payload: product.id });
+  // };
 
   return (
     <>

@@ -8,11 +8,10 @@ import AuthProvider from "./Components/Context/AuthProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <AuthProvider>
-  <CartProvider>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </CartProvider>
-    </AuthProvider>
+    <CartProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </CartProvider>
+  </AuthProvider>
 );
-

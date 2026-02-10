@@ -1,11 +1,19 @@
-import Login from "./Login";
+import Login from "./Login/Login.jsx";
+import Register from "./Login/Register.jsx";
 
 const ValidateUser = ({ children }) => {
-   const token = localStorage.getItem("Token");
+  const token = localStorage.getItem("Token");
 
   return (
     <>
-      {token ? children : <Login />}
+      {token ? (
+        children
+      ) : (
+        <>
+          <Login />
+          <Register />
+        </>
+      )}
     </>
   );
 };

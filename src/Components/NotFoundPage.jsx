@@ -5,7 +5,7 @@ const NotFoundPage = () => {
     const navigate = useNavigate();
 
     const handlePageError= () =>{
-         navigate('/Products');
+         navigate('/Login');
     }
 
   return (

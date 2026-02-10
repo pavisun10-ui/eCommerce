@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import InputField from "../CommonUIElements/InputField";
 import ButtonField from "../CommonUIElements/ButtonField";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { postLoginDetails } from "../../Services/api";
 import "./Login.css";
 import { AuthContext } from "../Context/AuthContext";
@@ -16,7 +16,7 @@ const Login = () => {
   const handleLoginClick = async () => {
     if (userName === "admin" && password === "password") {
       login({ userName: "admin", role: "admin" });
-      navigate("/Home");
+      navigate("/admin/products");
       return;
     }
 
@@ -56,6 +56,8 @@ const Login = () => {
         <ButtonField onClick={handleLoginClick} className="btn-login">
           Login
         </ButtonField>
+         <h4>To Create an Account</h4>
+        <Link className="navLink" to="/Register">Register</Link> 
       </div>
     </div>
   );

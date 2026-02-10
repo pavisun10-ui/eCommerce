@@ -6,6 +6,7 @@ import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import CardActionArea from "@mui/material/CardActionArea";
+import FlashSaleItem from "./FlashSaleItem";
 
 const Home = () => {
   const [products, setProducts] = useState([]);
@@ -50,6 +51,7 @@ const Home = () => {
   return (
     <div className="home-container">
       <h2 className="section-title">Featured Products</h2>
+      <FlashSaleItem />
       <div
         className="carousel-wrapper"
         onMouseEnter={() => setIsPaused(true)}
@@ -77,7 +79,7 @@ const Home = () => {
               >
                 <CardActionArea
                   onClick={() =>
-                    navigate(`/Products/ProductDetail/${product.id}`)
+                     navigate(`/Products/ProductDetail/${product.id}`)
                   }
                 >
                   <CardMedia

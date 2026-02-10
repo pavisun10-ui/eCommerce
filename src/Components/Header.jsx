@@ -5,25 +5,23 @@ import { CartContext } from "../Components/Context/CartContext";
 import Badge from "@mui/material/Badge";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import IconButton from "@mui/material/IconButton";
-import LogoutIcon from '@mui/icons-material/Logout';
-
+import LogoutIcon from "@mui/icons-material/Logout";
 import "./header.css";
 import { AuthContext } from "./Context/AuthContext";
 
 const Header = () => {
   const navigate = useNavigate();
   const contextData = useContext(CartContext);
-   const { logout } = useContext(AuthContext);
-
+  const { logout } = useContext(AuthContext);
   const handleRedirect = () => {
     navigate("/Products");
   };
 
   const handleLogout = () => {
     if (logout) logout();
-    //   localStorage.removeItem("token");
-    // localStorage.removeItem("userRole");
-     navigate("/login", { replace: true });
+    localStorage.removeItem("token");
+    localStorage.removeItem("userRole");
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -38,20 +36,21 @@ const Header = () => {
               contextData?.cartState?.reduce(
                 (total, item) => total + item.quantity,
                 0,
-                0,
               ) || 0
             }
             sx={{
               "& .MuiBadge-badge": {
-                color: "black",  
-                backgroundColor: "white",  
+                color: "black",
+                backgroundColor: "white",
               },
             }}
           >
             <ShoppingCartIcon sx={{ color: "white" }} />
           </Badge>
         </IconButton>
-        <IconButton onClick={handleLogout}><LogoutIcon/></IconButton>  
+        <IconButton onClick={handleLogout}>
+          <LogoutIcon />
+        </IconButton>
       </div>
     </div>
   );
